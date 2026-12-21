@@ -1,0 +1,15 @@
+# oakwit-site
+
+Public website for the Oakwit iPhone app: home page, privacy policy, and support page.
+Plain HTML and CSS, no build step.
+
+**Status: draft.** Not published. Every page carries `noindex` and a DRAFT banner.
+
+Before going live:
+1. Attorney reviews `privacy.html` (spec task T00).
+2. Fill every highlighted `[placeholder]`: developer name, business address, support email, dates.
+3. Remove the DRAFT banners and `noindex` tags.
+4. Turn on GitHub Pages and point the custom domain at it.
+5. Before ads go live (M3): add `app-ads.txt` with the AdMob publisher line.
+
+All rights reserved; see `LICENSE`.

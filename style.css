@@ -1,0 +1,48 @@
+/* Large, high-contrast text for readers 50+. Colours match the app palette (contrast 7:1 or better). */
+:root {
+  --bg: #FBFAF7;
+  --surface: #FFFFFF;
+  --text: #1B1B1B;
+  --text-2: #4A4A4A;
+  --accent: #1F5C3F;
+  --border: #6B6B6B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --surface: #1E1E1E;
+    --text: #F2F2F2;
+    --text-2: #C8C8C8;
+    --accent: #8FD1A9;
+    --border: #9A9A9A;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; } /* 18 px body */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; }
+header a { color: var(--accent); font-weight: 700; font-size: 1.4rem; text-decoration: none; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+p, li { color: var(--text); }
+.muted { color: var(--text-2); }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.draft {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+.todo { background: #FFF3C4; color: #1B1B1B; padding: 0 0.25rem; border-radius: 4px; }
+nav ul { list-style: none; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+footer { padding: 3rem 1.25rem 2rem; font-size: 0.9rem; }

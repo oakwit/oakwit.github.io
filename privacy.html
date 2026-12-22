@@ -3,15 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DRAFT: remove noindex when the site goes live. -->
   <meta name="robots" content="noindex">
   <title>Privacy policy · Oakwit</title>
+  <meta name="description" content="What Oakwit stores, and what it does not.">
+  <link rel="icon" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a href="index.html">Oakwit</a></header>
+  <p class="draft">DRAFT for attorney review (task T00). Not legal advice and not in force. It describes the app as planned for launch, including ads and optional usage statistics that are not built yet.</p>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="img/icon.png" width="180" height="180" alt="">Oakwit</a>
+      <nav aria-label="Main">
+      <a href="index.html#games">Games</a>
+      <a href="index.html#oak">Your oak</a>
+      <a href="story.html">Why an oak?</a>
+      <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <p class="draft">DRAFT for attorney review (task T00). Not legal advice and not in force. It describes the app as planned for launch, including ads and optional usage statistics that are not built yet.</p>
-    <h1>Privacy policy</h1>
+  <div class="top">
+    <div class="wrap page-title"><h1>Privacy policy</h1></div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true" style="--next: var(--paper)">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
+  </div>
+  <div class="wrap read">
     <p class="muted">Last updated: <span class="todo">[date of publication]</span></p>
 
     <h2>Who we are</h2>
@@ -62,7 +84,25 @@
 
     <h2>Changes</h2>
     <p>We will update this page if anything changes and show the new date at the top.</p>
+  </div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
   </main>
-  <footer class="muted">© 2026 <span class="todo">[Developer name]</span>. All rights reserved. · <a href="support.html">Support</a></footer>
+  <footer>
+    <div class="foot">
+      <div class="wrap">
+        <nav aria-label="More">
+          <a href="index.html">Home</a>
+          <a href="story.html">Why an oak?</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy policy</a>
+        </nav>
+        <p>© 2026 <span class="todo">[Developer name]</span>. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

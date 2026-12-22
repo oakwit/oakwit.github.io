@@ -1,7 +1,7 @@
 # oakwit.github.io
 
 Public website for the Oakwit iPhone app: home page, the story behind the name, privacy policy, and support page.
-Plain HTML and CSS, no build step.
+Plain HTML and CSS, no build step. Pictures in `img/` come from the app (tree stages, icon, screens with sample progress).
 
 **Status: draft.** Not published. Every page carries `noindex` and a DRAFT banner.
 

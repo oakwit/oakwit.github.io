@@ -1,0 +1,21 @@
+name: Idea
+description: Something that would make Oakwit better
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this post.** Leave out private details, such as your health or phone number.
+        To write to us privately, email catalin.fratila@proton.me.
+  - type: textarea
+    id: message
+    attributes:
+      label: What would you like Oakwit to do?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone model and iOS version
+      description: Optional. In the iPhone Settings app, see General, then About.

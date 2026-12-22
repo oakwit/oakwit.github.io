@@ -12,10 +12,26 @@
   <main>
     <p class="draft">DRAFT. This site is not live yet.</p>
     <h1>Support</h1>
-    <p>Questions, problems or ideas? Email <span class="todo">[support email]</span>. We reply within 2 working days.</p>
+    <p>Questions, problems or ideas? Email <a href="mailto:catalin.fratila@proton.me">catalin.fratila@proton.me</a>. We reply within 2 working days.</p>
+
+    <form id="feedback" hidden>
+      <h2>Send feedback</h2>
+      <fieldset>
+        <legend>What is it about?</legend>
+        <label><input type="radio" name="kind" value="problem" checked> A problem or question</label>
+        <label><input type="radio" name="kind" value="idea"> An idea</label>
+      </fieldset>
+      <label for="message">Your message</label>
+      <textarea id="message" rows="6" maxlength="1000" required aria-describedby="message-help"></textarea>
+      <p id="message-help" class="muted">For a problem, tell us what you did and what happened.</p>
+      <button type="submit" value="email">Send by email</button>
+      <p class="muted">Opens your email app with your message filled in. It is not public.</p>
+      <button type="submit" value="github" class="secondary">Post on GitHub</button>
+      <p class="muted"><strong>Everyone can read posts on GitHub.</strong> Leave out private details, such as your health or phone number. You need a free GitHub account.</p>
+    </form>
 
     <h2>Make the text bigger</h2>
-    <p>In Oakwit, tap the gear icon on the home screen, then choose a text size. Oakwit never shows text smaller than your iPhone's own text size setting.</p>
+    <p>In Oakwit, tap the gear icon at the top, then <strong>Text size</strong>. Oakwit never shows text smaller than your iPhone's own text size setting.</p>
 
     <h2>Play without a timer</h2>
     <p>Settings → Play mode → <strong>Calm, no timer</strong>.</p>
@@ -26,6 +42,22 @@
     <h2>Delete your data</h2>
     <p>Your progress is stored only on your iPhone. To delete it, delete the Oakwit app.</p>
   </main>
+  <script>
+    // Nothing is sent from this page: it opens the visitor's email app or GitHub with the text filled in.
+    const form = document.getElementById("feedback");
+    form.hidden = false;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = form.message.value.trim();
+      if (!message) { form.message.value = ""; form.reportValidity(); return; }
+      const idea = form.kind.value === "idea";
+      const text = encodeURIComponent(message);
+      location.href = event.submitter?.value === "github"
+        // "message" is the field id in .github/ISSUE_TEMPLATE/*.yml.
+        ? `https://github.com/cifratila/oakwit-site/issues/new?template=${idea ? "idea" : "problem"}.yml&message=${text}`
+        : `mailto:catalin.fratila@proton.me?subject=${encodeURIComponent(idea ? "Oakwit: idea" : "Oakwit: problem or question")}&body=${text}`;
+    });
+  </script>
   <footer class="muted">© 2026 <span class="todo">[Developer name]</span>. All rights reserved. · <a href="privacy.html">Privacy policy</a></footer>
 </body>
 </html>

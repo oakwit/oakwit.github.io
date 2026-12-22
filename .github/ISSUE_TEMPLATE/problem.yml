@@ -1,0 +1,21 @@
+name: Problem or question
+description: Something doesn't work, or you'd like to know something
+title: "Problem or question: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this post.** Leave out private details, such as your health or phone number.
+        To write to us privately, email catalin.fratila@proton.me.
+  - type: textarea
+    id: message
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone model and iOS version
+      description: Optional. In the iPhone Settings app, see General, then About.

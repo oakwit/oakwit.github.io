@@ -54,7 +54,7 @@
       const text = encodeURIComponent(message);
       location.href = event.submitter?.value === "github"
         // "message" is the field id in .github/ISSUE_TEMPLATE/*.yml.
-        ? `https://github.com/cifratila/oakwit-site/issues/new?template=${idea ? "idea" : "problem"}.yml&message=${text}`
+        ? `https://github.com/oakwit/oakwit.github.io/issues/new?template=${idea ? "idea" : "problem"}.yml&message=${text}`
         : `mailto:catalin.fratila@proton.me?subject=${encodeURIComponent(idea ? "Oakwit: idea" : "Oakwit: problem or question")}&body=${text}`;
     });
   </script>

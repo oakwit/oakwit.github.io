@@ -1,6 +1,6 @@
 # oakwit-site
 
-Public website for the Oakwit iPhone app: home page, privacy policy, and support page.
+Public website for the Oakwit iPhone app: home page, the story behind the name, privacy policy, and support page.
 Plain HTML and CSS, no build step.
 
 **Status: draft.** Not published. Every page carries `noindex` and a DRAFT banner.

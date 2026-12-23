@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DRAFT: remove noindex when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <title>Podpora · Oakwit</title>
+  <meta name="description" content="Pomoc s aplikací Oakwit a jak poslat zpětnou vazbu.">
+  <!-- alternates -->
+  <link rel="alternate" hreflang="en" href="https://oakwit.github.io/support.html">
+  <link rel="alternate" hreflang="cs" href="https://oakwit.github.io/cs/support.html">
+  <link rel="alternate" hreflang="de" href="https://oakwit.github.io/de/support.html">
+  <link rel="alternate" hreflang="es" href="https://oakwit.github.io/es/support.html">
+  <link rel="alternate" hreflang="fr" href="https://oakwit.github.io/fr/support.html">
+  <link rel="alternate" hreflang="it" href="https://oakwit.github.io/it/support.html">
+  <link rel="alternate" hreflang="ro" href="https://oakwit.github.io/ro/support.html">
+  <!-- /alternates -->
+  <link rel="icon" href="../img/icon.png">
+  <link rel="apple-touch-icon" href="../img/icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <p class="draft">KONCEPT. Tento web ještě není v provozu.</p>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="../img/icon.png" width="180" height="180" alt="">Oakwit</a>
+      <nav aria-label="Hlavní">
+      <a href="index.html#games">Hry</a>
+      <a href="index.html#oak">Váš dub</a>
+      <a href="story.html">Proč dub?</a>
+      <a href="support.html" aria-current="page">Podpora</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <div class="top">
+    <div class="wrap page-title"><h1>Podpora</h1></div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true" style="--next: var(--paper)">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
+  </div>
+  <div class="wrap read">
+    <p>Otázky, potíže nebo nápady? Napište na <a href="mailto:catalin.fratila@proton.me">catalin.fratila@proton.me</a>. Odpovídáme do 2 pracovních dnů.</p>
+
+    <form id="feedback" hidden>
+      <h2>Pošlete nám zpětnou vazbu</h2>
+      <fieldset>
+        <legend>Čeho se to týká?</legend>
+        <label><input type="radio" name="kind" value="problem" checked> Potíž nebo otázka</label>
+        <label><input type="radio" name="kind" value="idea"> Nápad</label>
+      </fieldset>
+      <label for="message">Vaše zpráva</label>
+      <textarea id="message" rows="6" maxlength="1000" required aria-describedby="message-help"></textarea>
+      <p id="message-help" class="muted">U potíží napište, co jste dělali a co se stalo.</p>
+      <button type="submit" value="email">Odeslat e-mailem</button>
+      <p class="muted">Otevře vaši e-mailovou aplikaci s vyplněnou zprávou. Není veřejná.</p>
+      <button type="submit" value="github" class="secondary">Zveřejnit na GitHubu</button>
+      <p class="muted"><strong>Příspěvky na GitHubu si může přečíst každý.</strong> Vynechte soukromé údaje, například o zdraví nebo telefonní číslo. Potřebujete bezplatný účet na GitHubu.</p>
+    </form>
+
+    <h2>Zvětšení písma</h2>
+    <p>V Oakwitu klepněte nahoře na ozubené kolo a pak na <strong>Velikost písma</strong>. Oakwit nikdy nezobrazuje menší písmo, než jaké máte nastavené v iPhonu.</p>
+
+    <h2>Hraní bez časomíry</h2>
+    <p>Nastavení → Režim hry → <strong>Klidně, bez časomíry</strong>.</p>
+
+    <h2>Denní připomínka</h2>
+    <p>Nastavení → Denní připomínka. Pokud připomínky nechodí, otevřete v iPhonu aplikaci Nastavení, klepněte na Oznámení, pak na Oakwit a oznámení povolte.</p>
+
+    <h2>Smazání vašich dat</h2>
+    <p>Váš pokrok je uložen pouze ve vašem iPhonu. Smažete ho v Nastavení → <strong>Smazat postup</strong>, nebo smazáním aplikace Oakwit.</p>
+  </div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
+  </main>
+  <script>
+    // Nothing is sent from this page: it opens the visitor's email app or GitHub with the text filled in.
+    const form = document.getElementById("feedback");
+    form.hidden = false;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = form.message.value.trim();
+      if (!message) { form.message.value = ""; form.reportValidity(); return; }
+      const idea = form.kind.value === "idea";
+      const text = encodeURIComponent(message);
+      location.href = event.submitter?.value === "github"
+        // "message" is the field id in .github/ISSUE_TEMPLATE/*.yml.
+        ? `https://github.com/oakwit/oakwit.github.io/issues/new?template=${idea ? "idea" : "problem"}.yml&message=${text}`
+        : `mailto:catalin.fratila@proton.me?subject=${encodeURIComponent(idea ? "Oakwit: nápad" : "Oakwit: potíž nebo otázka")}&body=${text}`;
+    });
+  </script>
+  <footer>
+    <div class="foot">
+      <div class="wrap">
+        <nav aria-label="Další">
+          <a href="index.html">Domů</a>
+          <a href="story.html">Proč dub?</a>
+          <a href="support.html">Podpora</a>
+          <a href="parents.html">Nastavení pro rodiče</a>
+          <a href="privacy.html">Zásady ochrany soukromí</a>
+        </nav>
+        <nav aria-label="Jazyk">
+          <!-- languages -->
+          <a href="../support.html" lang="en" hreflang="en">English</a>
+          <a href="../cs/support.html" lang="cs" hreflang="cs" aria-current="true">Čeština</a>
+          <a href="../de/support.html" lang="de" hreflang="de">Deutsch</a>
+          <a href="../es/support.html" lang="es" hreflang="es">Español</a>
+          <a href="../fr/support.html" lang="fr" hreflang="fr">Français</a>
+          <a href="../it/support.html" lang="it" hreflang="it">Italiano</a>
+          <a href="../ro/support.html" lang="ro" hreflang="ro">Română</a>
+          <!-- /languages -->
+        </nav>
+        <p>© 2026 <span class="todo">[Jméno vývojáře]</span>. Všechna práva vyhrazena.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

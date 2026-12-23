@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DRAFT: remove noindex when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <title>Hilfe · Oakwit</title>
+  <meta name="description" content="Hilfe zu Oakwit und wie Sie uns Feedback senden.">
+  <!-- alternates -->
+  <link rel="alternate" hreflang="en" href="https://oakwit.github.io/support.html">
+  <link rel="alternate" hreflang="cs" href="https://oakwit.github.io/cs/support.html">
+  <link rel="alternate" hreflang="de" href="https://oakwit.github.io/de/support.html">
+  <link rel="alternate" hreflang="es" href="https://oakwit.github.io/es/support.html">
+  <link rel="alternate" hreflang="fr" href="https://oakwit.github.io/fr/support.html">
+  <link rel="alternate" hreflang="it" href="https://oakwit.github.io/it/support.html">
+  <link rel="alternate" hreflang="ro" href="https://oakwit.github.io/ro/support.html">
+  <!-- /alternates -->
+  <link rel="icon" href="../img/icon.png">
+  <link rel="apple-touch-icon" href="../img/icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <p class="draft">ENTWURF. Diese Website ist noch nicht in Betrieb.</p>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="../img/icon.png" width="180" height="180" alt="">Oakwit</a>
+      <nav aria-label="Hauptmenü">
+      <a href="index.html#games">Spiele</a>
+      <a href="index.html#oak">Ihre Eiche</a>
+      <a href="story.html">Warum eine Eiche?</a>
+      <a href="support.html" aria-current="page">Hilfe</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <div class="top">
+    <div class="wrap page-title"><h1>Hilfe</h1></div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true" style="--next: var(--paper)">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
+  </div>
+  <div class="wrap read">
+    <p>Fragen, Probleme oder Ideen? Schreiben Sie an <a href="mailto:catalin.fratila@proton.me">catalin.fratila@proton.me</a>. Wir antworten innerhalb von 2 Werktagen.</p>
+
+    <form id="feedback" hidden>
+      <h2>Feedback senden</h2>
+      <fieldset>
+        <legend>Worum geht es?</legend>
+        <label><input type="radio" name="kind" value="problem" checked> Ein Problem oder eine Frage</label>
+        <label><input type="radio" name="kind" value="idea"> Eine Idee</label>
+      </fieldset>
+      <label for="message">Ihre Nachricht</label>
+      <textarea id="message" rows="6" maxlength="1000" required aria-describedby="message-help"></textarea>
+      <p id="message-help" class="muted">Bei einem Problem schreiben Sie bitte, was Sie getan haben und was passiert ist.</p>
+      <button type="submit" value="email">Per E-Mail senden</button>
+      <p class="muted">Öffnet Ihre E-Mail-App mit Ihrer Nachricht. Sie ist nicht öffentlich.</p>
+      <button type="submit" value="github" class="secondary">Auf GitHub veröffentlichen</button>
+      <p class="muted"><strong>Beiträge auf GitHub kann jeder lesen.</strong> Lassen Sie Privates weg, etwa zu Ihrer Gesundheit oder Ihre Telefonnummer. Sie brauchen ein kostenloses GitHub-Konto.</p>
+    </form>
+
+    <h2>Text vergrößern</h2>
+    <p>Tippen Sie in Oakwit oben auf das Zahnrad und dann auf <strong>Textgröße</strong>. Oakwit zeigt Text nie kleiner an, als es auf Ihrem iPhone eingestellt ist.</p>
+
+    <h2>Ohne Zeitlimit spielen</h2>
+    <p>Einstellungen → Spielmodus → <strong>Ruhig, ohne Zeitlimit</strong>.</p>
+
+    <h2>Tägliche Erinnerung</h2>
+    <p>Einstellungen → Tägliche Erinnerung. Falls keine Erinnerungen kommen, öffnen Sie die iPhone-App „Einstellungen“, tippen Sie auf „Mitteilungen“, dann auf „Oakwit“, und erlauben Sie Mitteilungen.</p>
+
+    <h2>Ihre Daten löschen</h2>
+    <p>Ihr Fortschritt ist nur auf Ihrem iPhone gespeichert. Zum Löschen öffnen Sie Einstellungen → <strong>Fortschritt zurücksetzen</strong> oder löschen Sie die App Oakwit.</p>
+  </div>
+    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+      <path class="h1" d="M0 96C150 44 320 40 480 74S760 86 920 58 1270 16 1440 62V210H0Z"/>
+      <path class="h2" d="M0 128C210 150 330 74 560 88S930 172 1130 128 1350 92 1440 112V210H0Z"/>
+      <path class="h3" d="M0 182C190 138 400 134 640 160S1110 206 1440 150V210H0Z"/>
+    </svg>
+  </main>
+  <script>
+    // Nothing is sent from this page: it opens the visitor's email app or GitHub with the text filled in.
+    const form = document.getElementById("feedback");
+    form.hidden = false;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = form.message.value.trim();
+      if (!message) { form.message.value = ""; form.reportValidity(); return; }
+      const idea = form.kind.value === "idea";
+      const text = encodeURIComponent(message);
+      location.href = event.submitter?.value === "github"
+        // "message" is the field id in .github/ISSUE_TEMPLATE/*.yml.
+        ? `https://github.com/oakwit/oakwit.github.io/issues/new?template=${idea ? "idea" : "problem"}.yml&message=${text}`
+        : `mailto:catalin.fratila@proton.me?subject=${encodeURIComponent(idea ? "Oakwit: Idee" : "Oakwit: Problem oder Frage")}&body=${text}`;
+    });
+  </script>
+  <footer>
+    <div class="foot">
+      <div class="wrap">
+        <nav aria-label="Weitere Seiten">
+          <a href="index.html">Startseite</a>
+          <a href="story.html">Warum eine Eiche?</a>
+          <a href="support.html">Hilfe</a>
+          <a href="parents.html">Für Ihre Eltern einrichten</a>
+          <a href="privacy.html">Datenschutz­erklärung</a>
+        </nav>
+        <nav aria-label="Sprache">
+          <!-- languages -->
+          <a href="../support.html" lang="en" hreflang="en">English</a>
+          <a href="../cs/support.html" lang="cs" hreflang="cs">Čeština</a>
+          <a href="../de/support.html" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+          <a href="../es/support.html" lang="es" hreflang="es">Español</a>
+          <a href="../fr/support.html" lang="fr" hreflang="fr">Français</a>
+          <a href="../it/support.html" lang="it" hreflang="it">Italiano</a>
+          <a href="../ro/support.html" lang="ro" hreflang="ro">Română</a>
+          <!-- /languages -->
+        </nav>
+        <p>© 2026 <span class="todo">[Name des Entwicklers]</span>. Alle Rechte vorbehalten.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- DRAFT: remove noindex when the site goes live. -->
   <meta name="robots" content="noindex">
@@ -59,7 +60,7 @@
     </ul>
 
     <h2>Daten auf Ihrem iPhone</h2>
-    <p>Ihre Einstellungen, Spielstufen, Punktzahlen, Serie und Ihr Trainingsverlauf werden nur auf Ihrem iPhone gespeichert. Rundenverläufe, die älter als 12 Monate sind, werden automatisch gelöscht. Zum Löschen öffnen Sie in Oakwit Einstellungen → Fortschritt zurücksetzen oder löschen Sie die App. Ihre Daten können in Ihrem eigenen iPhone-Backup enthalten sein; dafür gelten die Bedingungen von Apple.</p>
+    <p>Ihre Einstellungen, Spielstufen, Punkte, Serie und Ihr Trainingsverlauf werden nur auf Ihrem iPhone gespeichert. Rundenverläufe, die älter als 12 Monate sind, werden automatisch gelöscht. Um Stufen, Punkte, Serie und Verlauf zu löschen, öffnen Sie in Oakwit Einstellungen → Fortschritt zurücksetzen. Ihre Einstellungen, Ihre Antworten zu Werbung, der Tag der Installation und eine Zufallszahl, die für Abwechslung in den Spielen sorgt, bleiben, bis Sie die App löschen. Diese Zahl verlässt Ihr iPhone nie, außer in Ihrem eigenen Backup. Ihre Daten können gemäß den Bedingungen von Apple in Ihrem eigenen iPhone-Backup enthalten sein.</p>
 
     <h2>Tägliche Erinnerung</h2>
     <p>Wenn Sie die tägliche Erinnerung einschalten, plant Ihr iPhone sie selbst. An uns wird nichts gesendet.</p>
@@ -80,11 +81,13 @@
       <li>Absturz- und Leistungsdaten.</li>
     </ul>
     <p>Google verwendet diese Daten nach eigenen Bedingungen als eigenständiger Verantwortlicher: <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a> und <a href="https://policies.google.com/technologies/partner-sites">wie Google Daten aus Partner-Apps verwendet</a>. Wir geben Google weder Ihre Punktzahlen noch Ihre Stufen oder Ihren Trainingsverlauf. Wir haben kein anderes Werbenetzwerk in die App eingebaut.</p>
+    <p>Das Einwilligungsformular von Google nennt auch die Werbepartner, die diese Daten verwenden dürfen. Google und diese Partner können sie außerhalb des EWR verarbeiten, auch in den USA. Die Schutzmaßnahmen stehen in ihren Datenschutzerklärungen.</p>
+    <p>Bei jedem Öffnen von Oakwit ruft die Software von Google eine Google-Internetadresse ab, um festzustellen, ob Ihr iPhone online ist. Das geschieht, bevor Sie um Einwilligung gebeten werden, und auch, wenn Sie die Werbung entfernt haben.</p>
 
     <h2>Ihre Entscheidungen zur Werbung</h2>
     <ul>
-      <li>Nach Ihrem ersten Training prüft Oakwit bei Google, ob Sie um Ihre Einwilligung gebeten werden müssen. Wo das Gesetz es verlangt, etwa im EWR und im Vereinigten Königreich, fragt Sie das Formular von Google nach Ihren Entscheidungen, bevor Werbung erscheint.</li>
-      <li>Danach fragt Apple, ob Oakwit Ihre Aktivitäten verfolgen darf. Haben Sie die Einwilligung im Formular von Google abgelehnt, entfällt diese Frage. Wenn Sie das Tracking ablehnen, kann die App die Werbe-ID Ihres iPhones nicht verwenden.</li>
+      <li>Nach Ihrem ersten Training prüft Oakwit bei Google, ob Sie um Ihre Einwilligung gebeten werden müssen. Wo das Gesetz es verlangt, etwa im EWR und im Vereinigten Königreich, fragt Sie das Formular von Google nach Ihren Entscheidungen, bevor Werbung erscheint. Solange Sie die Werbung nicht entfernt haben, prüft Oakwit das erneut, bevor eine Anzeige geladen wird und wenn Sie Einstellungen → Datenschutzoptionen öffnen.</li>
+      <li>Danach fragt Apple, ob Oakwit Ihre Aktivitäten verfolgen darf. Haben Sie im Formular von Google die Einwilligung abgelehnt oder dem Verkauf und der Weitergabe Ihrer Daten widersprochen, entfällt diese Frage. Wenn Sie das Tracking ablehnen, kann die App die Werbe-ID Ihres iPhones nicht verwenden.</li>
       <li>Ein Nein schränkt nie ein, welche Spiele Sie spielen können. Sie sehen dann eventuell trotzdem Werbung, die nicht personalisiert ist.</li>
       <li>Wenn Sie Ihre Meinung ändern, öffnen Sie in Oakwit Einstellungen → Datenschutzoptionen. Dort öffnet sich das Formular von Google erneut, wo es gilt, und Sie gelangen zur Tracking-Einstellung des iPhones.</li>
     </ul>
@@ -97,16 +100,20 @@
     <p>Zum Beenden öffnen Sie in Oakwit die Einstellungen und schalten „Mit Game Center teilen“ aus. Bereits gesendete Punkte und Erfolge bleiben bei Apple.</p>
 
     <h2>E-Mails an die Hilfe</h2>
+    <p>Unsere E-Mails werden von der Proton AG in der Schweiz gehostet.</p>
     <p>Wenn Sie uns schreiben, verwenden wir Ihre E-Mail-Adresse und Nachricht nur für die Antwort. Rechtsgrundlage ist unser berechtigtes Interesse, Ihnen zu antworten. Wir löschen diese E-Mails <span class="todo">[nach welcher Zeit]</span>.</p>
 
     <h2>Beiträge auf GitHub</h2>
     <p>Wenn Sie Feedback auf GitHub veröffentlichen, sind Ihr Beitrag und Ihr GitHub-Name öffentlich, und es gilt die Datenschutzerklärung von GitHub. Unser Formular sendet nichts an uns: Es öffnet nur Ihre E-Mail-App oder GitHub mit Ihrem Text.</p>
 
+    <h2>Diese Website</h2>
+    <p>Diese Website wird von GitHub in den USA gehostet. GitHub sieht bei Ihrem Besuch Ihre IP-Adresse und kann sie aus Sicherheitsgründen protokollieren. Unsere Rechtsgrundlage ist unser berechtigtes Interesse am Betrieb einer sicheren Website. Wir setzen keine Cookies und zählen keine Besuche.</p>
+
     <h2>Kinder</h2>
     <p>Oakwit ist für Erwachsene gemacht und richtet sich nicht an Kinder.</p>
 
     <h2>Ihre Rechte</h2>
-    <p>Je nach Wohnort haben Sie möglicherweise das Recht auf Auskunft, Berichtigung oder Löschung der personenbezogenen Daten, die wir haben, auf Widerruf Ihrer Einwilligung und auf Beschwerde bei einer Datenschutzbehörde. Für Daten bei Google oder Apple nutzen Sie bitte die Links oben. Um Ihre Rechte bei uns auszuüben, schreiben Sie an <a href="mailto:catalin.fratila@proton.me">catalin.fratila@proton.me</a>.</p>
+    <p>Je nach Wohnort haben Sie möglicherweise das Recht auf Auskunft, Berichtigung, Löschung oder Übertragung der personenbezogenen Daten, die wir haben, auf Einschränkung ihrer Nutzung oder Widerspruch dagegen, auf Widerruf Ihrer Einwilligung und auf Beschwerde bei einer Datenschutzbehörde. Für Daten bei Google oder Apple nutzen Sie bitte die Links oben. Um Ihre Rechte bei uns auszuüben, schreiben Sie an <a href="mailto:catalin.fratila@proton.me">catalin.fratila@proton.me</a>.</p>
 
     <h2>Änderungen</h2>
     <p>Wenn sich etwas ändert, aktualisieren wir diese Seite und nennen oben das neue Datum.</p>

@@ -7,7 +7,7 @@
 English is the source: change it first, then tools/<language>.json, then run this.
 A text without a translation stops the build. Standard library only.
 """
-import json, re, sys
+import base64, hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,6 +45,14 @@ def menu(page, language):
     return links, head
 
 
+def with_policy(html):
+    """Tells the browser to load only this site's own files and run only the scripts written on the page."""
+    scripts = "".join(f" 'sha256-{base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()}'" for s in re.findall(r"<script>(.*?)</script>", html, re.S))
+    policy = f"default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src{scripts or " 'none'"}; base-uri 'none'; form-action 'none'"
+    html = re.sub(r' *<meta http-equiv="Content-Security-Policy"[^>]*>\n', "", html)
+    return html.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="{policy}">\n', 1)
+
+
 def with_menu(html, page, language):
     links, head = menu(page, language)
     html = re.sub(r"(<!-- languages -->\n).*?( *<!-- /languages -->)", lambda m: m[1] + links + "\n" + m[2], html, flags=re.S)
@@ -59,7 +67,7 @@ def main():
             print(number, text)
         return
     for page, html in sources.items():
-        (ROOT / page).write_text(with_menu(html, page, "en"))
+        (ROOT / page).write_text(with_policy(with_menu(html, page, "en")))
     for language in list(LANGUAGES)[1:]:
         words = json.loads((ROOT / "tools" / f"{language}.json").read_text())
         missing, unused = [t for t in english if t not in words], [t for t in words if t not in english]
@@ -73,7 +81,7 @@ def main():
             html = re.sub(r'(src|href)="(img/|style\.css)', r'\1="../\2', html).replace("`img/", "`../img/")
             for name in ("screen-today", "screen-games"):
                 html = html.replace(f"img/{name}.webp", f"img/{name}-{language}.webp")
-            (ROOT / language / page).write_text(with_menu(html, page, language))
+            (ROOT / language / page).write_text(with_policy(with_menu(html, page, language)))
 
 
 main()

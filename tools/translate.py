@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the translated pages from the English ones.
 
-  python3 tools/translate.py          write cs/, de/, es/, fr/, it/, ro/
+  python3 tools/translate.py          write one folder per language
   python3 tools/translate.py --list   list every English text, numbered
 
 English is the source: change it first, then tools/<language>.json, then run this.
@@ -12,7 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "story.html", "support.html", "parents.html", "privacy.html"]
-LANGUAGES = {"en": "English", "cs": "Čeština", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "ro": "Română"}
+LANGUAGES = {"en": "English", "cs": "Čeština", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano",
+             "nb": "Norsk", "pt": "Português (Brasil)", "ro": "Română", "tr": "Türkçe", "ja": "日本語"}
 SITE = "https://oakwit.github.io/"
 BLOCK = "title|h1|h2|h3|p|li|legend|button|label|output"
 TEXT = re.compile(rf"<({BLOCK})\b[^>]*>((?:(?!</?(?:{BLOCK}|ul|div|input|img)\b).)*?)</\1>", re.S)

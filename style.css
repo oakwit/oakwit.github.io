@@ -180,3 +180,7 @@ textarea:focus-visible, button:focus-visible, form input:focus-visible { outline
   html { scroll-behavior: auto; }
   .grow { transition: none; }
 }
+
+/* Japanese has no spaces: headings break between phrases, never inside a word. */
+:lang(ja) h1 { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) h2 { word-break: auto-phrase; }

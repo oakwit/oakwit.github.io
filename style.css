@@ -51,8 +51,6 @@ a { color: var(--accent); text-underline-offset: .18em; }
 .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
 .lead { font-size: 1.25rem; line-height: 1.5; text-wrap: balance; }
 .muted { color: var(--text-2); }
-.todo { background: #FFF3C4; color: #1B1B1B; padding: 0 .25rem; border-radius: 4px; }
-.draft { background: #FFF3C4; color: #1B1B1B; margin: 0; max-width: none; padding: .5rem 1.25rem; text-align: center; font-size: .9rem; font-weight: 600; }
 
 /* Top of every page */
 .top { background: var(--sky); }
